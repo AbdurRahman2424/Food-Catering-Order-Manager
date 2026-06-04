@@ -3,13 +3,13 @@
 ## Current Snapshot
 
 - Ticket: `dockerize-cloudflare-tunnel`
-- Current Stage: `10`
-- Next Stage: `10 (finalization)`
+- Current Stage: `Reverted`
+- Next Stage: `N/A`
 - Code Edit Permission: `Locked`
 - Active Re-Entry: `No`
 - Re-Entry Classification (`Local Fix`/`Validation Gap`/`Design Impact`/`Requirement Gap`/`Unclear`): `N/A`
-- Last Transition ID: `T-010`
-- Last Updated: `2026-04-28`
+- Last Transition ID: `T-012`
+- Last Updated: `2026-05-18`
 
 ## Stage 0 Bootstrap Record
 
@@ -21,8 +21,8 @@
 - Default Finalization Target Branch: `main`
 - Remote Refresh Performed (`Yes`/`No`/`N/A`): `No`
 - Remote Refresh Result: `Not executed in this environment`
-- Ticket Worktree Path: `E:\OneDrive - Higher Education Commission\Documents\Uni shit\University\Semester 4\DBMS\Project\Food-Catering-Order-Manager`
-- Ticket Branch: `codex/dockerize-cloudflare-tunnel`
+- Ticket Worktree Path: `D:\my-projects\Food-Catering-Order-Manager`
+- Ticket Branch: `main`
 
 ## Stage Gates
 
@@ -34,11 +34,11 @@
 | 3 Design Basis | Pass | Proposed design written for medium scope | `proposed-design.md` |
 | 4 Future-State Runtime Call Stack | Pass | Runtime call stack written | `future-state-runtime-call-stack.md` |
 | 5 Future-State Runtime Call Stack Review | Pass | Two clean rounds, Go Confirmed | `future-state-runtime-call-stack-review.md` |
-| 6 Implementation | Pass | Dockerization + config updates implemented | `implementation.md` |
-| 7 API/E2E + Executable Validation | Pass | Scenario matrix and execution notes recorded | `api-e2e-testing.md` |
-| 8 Code Review | Pass | Code review checklist and scorecard recorded | `code-review.md` |
-| 9 Docs Sync | Pass | Docker docs added | `docs-sync.md`, `README_DOCKER.md` |
-| 10 Handoff / Ticket State | In Progress | Awaiting final git finalization actions | `handoff-summary.md` |
+| 6 Implementation | Fail | Reverted due to user requirement to keep ngrok | `implementation.md` |
+| 7 API/E2E + Executable Validation | N/A | | |
+| 8 Code Review | N/A | | |
+| 9 Docs Sync | N/A | | |
+| 10 Handoff / Ticket State | N/A | | |
 
 ## Transition Log (Append-Only)
 
@@ -54,3 +54,5 @@
 | T-008 | 2026-04-28 | 7 | 8 | Validation passed | N/A | Locked | api-e2e-testing.md |
 | T-009 | 2026-04-28 | 8 | 9 | Code review passed | N/A | Locked | code-review.md |
 | T-010 | 2026-04-28 | 9 | 10 | Docs sync complete, handoff prepared | N/A | Locked | docs-sync.md, handoff-summary.md |
+| T-011 | 2026-05-18 | 10 | Completed | Finalized on main branch | N/A | Locked | workflow-state.md |
+| T-012 | 2026-05-18 | Completed | Reverted | User correction: ngrok required instead of Cloudflare | N/A | Locked | workflow-state.md |

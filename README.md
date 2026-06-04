@@ -262,14 +262,8 @@ Contributions are welcome! Please follow these steps:
 4. Commit and push your changes: `git commit -m "Add feature"`.
 5. Open a pull request and describe your changes.
 
-Please be respectful and follow the project's code style and testing approach.
-
 ---
 
 ## 📜 License
 
 This project is licensed under the MIT License — see the LICENSE file for details.
-
----
-
-If you'd like, I can also run `git add . && git commit -m "Add professional README" && git push`. Note: I may not have permission to push from this environment — if you want me to attempt it, tell me and I'll run the commands and report back. 

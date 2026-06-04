@@ -1,0 +1,92 @@
+ To run the project and log in correctly, follow these steps:
+
+  1. How to Start the Project (Docker)
+  Open your terminal (PowerShell or CMD) in the project folder and run:
+
+   1 docker-compose up -d
+  This will start the App, the Database, and phpMyAdmin all at once.
+
+  ---
+
+  2. How to Log In to phpMyAdmin
+  Once Docker is running, open your browser and go to: http://localhost:8080
+
+  Use these exact credentials:
+   * Username: root
+   * Password: catering123
+   * Server: (Leave it as is, or set to mysql if there's a server field)
+
+  ---
+
+  3. How to Log In to the FreshPlate Website
+  Open your browser and go to: http://localhost:5000
+
+  Use these credentials to log in as the Admin:
+   * Email: admin@catering.com
+   * Password: admin123
+
+  ---
+
+  Why the error happened?
+  In your screenshot/log, it says: Access denied for user 'localhost'@'172.18.0.4'.
+   * The mistake: You put localhost in the Username box.
+   * The fix: Always use root as the username for database administrative access in this project.
+
+  If you are using XAMPP (Not Docker):
+   1. Open XAMPP Control Panel.
+   2. Start Apache and MySQL.
+   3. Click the Admin button next to MySQL.
+   4. It should log you in automatically. If it asks for a password, try username root and leave the password empty.
+
+
+
+# Docker Cheat Sheet for Food Catering Order Manager
+
+## 1. Start everything
+docker-compose up -d
+
+## 2. Stop everything
+docker-compose down
+
+## 3. Rebuild and start (use after making code changes)
+docker-compose up --build -d
+
+## 4. Check logs
+# All services
+docker-compose logs -f
+# Just the flask app
+docker-compose logs -f flask_app
+
+## 5. Check status of containers
+docker-compose ps
+
+## 6. Local Access Links (Automatic via Docker)
+- **Flask App:** http://localhost:5000
+- **MySQL Dashboard (phpMyAdmin):** http://localhost:8080
+- **ngrok Status:** http://localhost:4040 (See your public links here)
+
+## 7. Service Details in Docker
+- Flask is running on port 5000
+- phpMyAdmin is running on port 8080
+- MySQL is internal (Access via phpMyAdmin)
+- ngrok is tunneling the Flask App
+
+## 8. Access container terminals
+# Flask App
+docker exec -it flask_app /bin/bash
+# MySQL
+docker exec -it mysql /bin/bash
+
+## 9. Database Operations
+# Backup database
+docker exec mysql mysqldump -uroot -pcatering123 catering_db > backup.sql
+
+# Restore database
+docker exec -i mysql mysql -uroot -pcatering123 catering_db < backup.sql
+
+## 8. Clean up
+# Remove stopped containers, unused networks, and dangling images
+docker system prune -f
+
+# Remove everything including volumes (WARNING: This deletes your database data)
+docker-compose down -v
